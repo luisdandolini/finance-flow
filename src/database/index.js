@@ -1,5 +1,8 @@
-require("dotenv").config();
-const { Client } = require("pg");
+import dotenv from "dotenv";
+import pkg from "pg";
+const { Client } = pkg;
+
+dotenv.config();
 
 const client = new Client({
   host: process.env.DB_HOST,
@@ -11,8 +14,9 @@ const client = new Client({
 
 client.connect();
 
-exports.query = async (query) => {
-  const { rows } = await client.query(query);
-
-  return rows;
+export default {
+  query: async (query, values) => {
+    const { rows } = await client.query(query, values);
+    return rows;
+  },
 };
